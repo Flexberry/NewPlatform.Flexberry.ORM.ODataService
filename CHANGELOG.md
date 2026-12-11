@@ -4,18 +4,24 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ## [Unreleased]
 
 ### Added
+
+### Changed
+
+### Fixed
+
+## [8.0.0] - 2026.12.11
+
+### Added
 1. Helper class `DataObjectEdmModelDependencies` (it helps send named settings of Unity to class `DataObjectEdmModel`).
 
 ### Changed
-1. Updated `NewPlatform.Flexberry.ORM` up to `8.0.0-beta06`.
-2. Updated `NewPlatform.Flexberry.LockService` up to `4.0.0-beta01`.
+1. Updated `NewPlatform.Flexberry.ORM` up to `8.0.0`.
+2. Updated `NewPlatform.Flexberry.LockService` up to `4.0.0`.
 3. Constructor of class `DataObjectEdmModel` (it now needs extra DI initialization).
 4. Constructor of class `DefaultDataObjectEdmModelBuilder` (it is factory for class `DataObjectEdmModel`).
 5. Constructor of class `DefaultOfflineManager`.
 6. Constructor of class `OfflineAuditService`.
 7. Removed support of NETCoreApp 3.1.
-
-### Fixed
 
 ## [7.2.1] - 2025.10.16
 
