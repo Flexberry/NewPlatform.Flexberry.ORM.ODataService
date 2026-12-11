@@ -17,15 +17,17 @@
     /// </summary>
 #if NETFRAMEWORK
     public class CustomizationEdmModelNames : BaseODataServiceIntegratedTest
-#endif
-#if NETCOREAPP
+#else
     public class CustomizationEdmModelNames : BaseODataServiceIntegratedTest<TestStartup>
 #endif
     {
-#if NETCOREAPP
+#if NETFRAMEWORK
+#else
         /// <summary>
-        /// Конструктор по-умолчанию.
+        /// Initializes a new instance of the <see cref="CustomizationEdmModelNames"/> class.
         /// </summary>
+        /// <param name="factory">Factory for application.</param>
+        /// <param name="output">Debug information output.</param>
         /// <param name="factory">Фабрика для приложения.</param>
         public CustomizationEdmModelNames(CustomWebApplicationFactory<TestStartup> factory, Xunit.Abstractions.ITestOutputHelper output)
             : base(factory, output)

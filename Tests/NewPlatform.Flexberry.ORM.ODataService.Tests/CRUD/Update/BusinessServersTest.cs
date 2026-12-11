@@ -21,12 +21,12 @@
     /// </summary>
 #if NETFRAMEWORK
     public class BusinessServersTest : BaseODataServiceIntegratedTest
-#endif
-#if NETCOREAPP
+#else
     public class BusinessServersTest : BaseODataServiceIntegratedTest<TestStartup>
 #endif
     {
-#if NETCOREAPP
+#if NETFRAMEWORK
+#else
         /// <summary>
         /// Конструктор по-умолчанию.
         /// </summary>
@@ -47,7 +47,6 @@
             ActODataService(args =>
             {
                 args.HttpClient.DefaultRequestHeaders.Add("Prefer", "return=representation");
-                ExternalLangDef.LanguageDef.DataService = args.DataService;
 
                 string[] берлогаPropertiesNames =
                 {

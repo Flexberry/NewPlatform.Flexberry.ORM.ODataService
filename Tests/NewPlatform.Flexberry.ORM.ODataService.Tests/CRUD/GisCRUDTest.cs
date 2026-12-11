@@ -23,8 +23,7 @@
     /// </summary>
 #if NETFRAMEWORK
     public class GisCRUDTest : BaseODataServiceIntegratedTest
-#endif
-#if NETCOREAPP
+#else
     public class GisCRUDTest : BaseODataServiceIntegratedTest<TestStartup>
 #endif
     {
@@ -35,8 +34,7 @@
         public GisCRUDTest()
             : base("ODataGis", false, true)
         { }
-#endif
-#if NETCOREAPP
+#else
         /// <summary>
         /// Конструктор по-умолчанию.
         /// </summary>
@@ -60,8 +58,6 @@
                 {
                     return;
                 }
-
-                ExternalLangDef.LanguageDef.DataService = args.DataService;
 
                 DateTime date = new DateTimeOffset(DateTime.Now).UtcDateTime;
                 КлассСМножествомТипов класс = new КлассСМножествомТипов() { PropertyEnum = Цифра.Семь, PropertyDateTime = date, PropertyGeography = "LINESTRING(0 0,1 1,1 2)".CreateGeography(), PropertyInt = 5};
