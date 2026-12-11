@@ -25,7 +25,7 @@
   </ItemGroup>
   
   <ItemGroup>
-    <PackageReference Include="NewPlatform.Flexberry.LockService" Version="4.0.0-beta01" />
+    <PackageReference Include="NewPlatform.Flexberry.LockService" Version="4.0.0" />
   </ItemGroup>
 
   <ItemGroup>

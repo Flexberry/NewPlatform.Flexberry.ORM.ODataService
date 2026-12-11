@@ -38,19 +38,19 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="NewPlatform.Flexberry.Audit" Version="5.0.0-beta01" />
-    <PackageReference Include="NewPlatform.Flexberry.ORM.GisMSSQLDataService" Version="3.0.0-beta01" />
-    <PackageReference Include="NewPlatform.Flexberry.ORM.GisPostgresDataService" Version="3.0.0-beta01" />
-    <PackageReference Include="NewPlatform.Flexberry.ORM.MSSQLDataService" Version="8.0.0-beta06" />
-    <PackageReference Include="NewPlatform.Flexberry.ORM.OracleDataService" Version="8.0.0-beta06" />
-    <PackageReference Include="NewPlatform.Flexberry.ORM.PostgresDataService" Version="8.0.0-beta06" />
-    <PackageReference Include="NewPlatform.Flexberry.Reports.ExportToExcel" Version="2.0.0" />
+    <PackageReference Include="NewPlatform.Flexberry.Audit" Version="5.0.0" />
+    <PackageReference Include="NewPlatform.Flexberry.ORM.GisMSSQLDataService" Version="3.0.0" />
+    <PackageReference Include="NewPlatform.Flexberry.ORM.GisPostgresDataService" Version="3.0.0" />
+    <PackageReference Include="NewPlatform.Flexberry.ORM.MSSQLDataService" Version="8.0.0" />
+    <PackageReference Include="NewPlatform.Flexberry.ORM.OracleDataService" Version="8.0.0" />
+    <PackageReference Include="NewPlatform.Flexberry.ORM.PostgresDataService" Version="8.0.0" />
+    <PackageReference Include="NewPlatform.Flexberry.Reports.ExportToExcel" Version="3.0.0" />
   </ItemGroup>
 
   <ItemGroup Condition=" '$(TargetFramework)' == 'net6.0'  Or '$(TargetFramework)' == 'net7.0' Or '$(TargetFramework)' == 'net10.0'">
     <PackageReference Include="dotMorten.Microsoft.SqlServer.Types" Version="1.3.0" />
-    <PackageReference Include="NewPlatform.Flexberry.LogService.Objects" Version="5.0.0-beta01" />
-    <PackageReference Include="NewPlatform.Flexberry.UserSettingsService" Version="5.0.0-beta01" />
+    <PackageReference Include="NewPlatform.Flexberry.LogService.Objects" Version="5.0.0" />
+    <PackageReference Include="NewPlatform.Flexberry.UserSettingsService" Version="5.0.0" />
     <PackageReference Include="System.Text.Encoding.CodePages" Version="6.0.0" />
     <PackageReference Include="Unity.Microsoft.DependencyInjection" Version="5.11.5" />
   </ItemGroup>
@@ -60,7 +60,7 @@
 	</ItemGroup>
 
 	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
-		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
 	</ItemGroup>
 
   <ItemGroup Condition=" '$(TargetFramework)' == 'net6.0' Or '$(TargetFramework)' == 'net7.0'">
