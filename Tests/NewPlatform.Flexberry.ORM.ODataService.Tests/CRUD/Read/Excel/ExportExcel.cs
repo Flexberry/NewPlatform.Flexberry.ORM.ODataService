@@ -23,8 +23,7 @@
         {
             var exportService = new DataExportLimitedService(parameters, dataService);
             var dataExport = exportService.GetDataExport(objs);
-            var excelService = new ExcelExportService(parameters, queryParams);
-            excelService.SpreadsheetCustomizer = new SpreadsheetCustomizer();
+            var excelService = new ExcelExportService(parameters, queryParams, new SpreadsheetCustomizer());
             MemoryStream result = excelService.GetExportStream(dataExport);
             return result;
         }

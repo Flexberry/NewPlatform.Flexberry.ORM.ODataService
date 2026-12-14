@@ -22,19 +22,25 @@
     /// </summary>
 #if NETFRAMEWORK
     public class BuiltinQueryFunctionsTest : BaseODataServiceIntegratedTest
-#endif
-#if NETCOREAPP
+#else
     public class BuiltinQueryFunctionsTest : BaseODataServiceIntegratedTest<TestStartup>
 #endif
     {
-#if NETCOREAPP
+#if NETFRAMEWORK
+#else
         /// <summary>
         /// Конструктор по-умолчанию.
         /// </summary>
         /// <param name="factory">Фабрика для приложения.</param>
         /// <param name="output">Вывод отладочной информации.</param>
         public BuiltinQueryFunctionsTest(CustomWebApplicationFactory<TestStartup> factory, Xunit.Abstractions.ITestOutputHelper output)
+#if NET10_0_OR_GREATER
+            /*Выявлено, что при работе с типом Geography npgsql версии 10 в связке с PostgresDataService выдаёт ошибку.
+             Применение в данной ситуации GisPostgresDataService позволяет преодолеть проблему, тесты отрабатывают корректно.*/
+            : base(factory, output, useGisDataService: true)
+#else
             : base(factory, output)
+#endif
         {
         }
 #endif
@@ -52,8 +58,6 @@
         {
             ActODataService(args =>
             {
-                ExternalLangDef.LanguageDef.DataService = args.DataService;
-
                 DateTime date = new DateTimeOffset(DateTime.Now).UtcDateTime;
                 КлассСМножествомТипов класс = new КлассСМножествомТипов() { PropertyEnum = Цифра.Семь, PropertyDateTime = date };
                 Медведь медв = new Медведь { Вес = 48, Пол = tПол.Мужской };
@@ -125,8 +129,6 @@
         {
             ActODataService(args =>
             {
-                ExternalLangDef.LanguageDef.DataService = args.DataService;
-
                 DateTime date = new DateTimeOffset(DateTime.Now).UtcDateTime;
                 КлассСМножествомТипов класс = new КлассСМножествомТипов() { PropertyEnum = Цифра.Семь, PropertyDateTime = date };
                 Медведь медв = new Медведь { Вес = 48, Пол = tПол.Мужской, __PrimaryKey = new Guid("3f5cc1ca-6b2c-4c38-ba02-4b3fd5f1726c") };
@@ -355,9 +357,8 @@
         {
             ActODataService(args =>
             {
-                ExternalLangDef.LanguageDef.DataService = args.DataService;
-
-                string sqlToday = args.DataService.FunctionToSql(null, ExternalLangDef.LanguageDef.GetFunction("TODAY"), null, null);
+                ExternalLangDef langDef = new ExternalLangDef(args.DataService);
+                string sqlToday = args.DataService.FunctionToSql(langDef, langDef.GetFunction("TODAY"), v => v?.ToString() ?? "NULL", null);
                 var state = new object();
                 string sqlStatement = $"SELECT {sqlToday}{(args.DataService is OracleDataService ? " FROM DUAL" : string.Empty)}";
                 var date = (DateTime)(args.DataService as SQLDataService).ReadFirst(sqlStatement, ref state, 0)[0][0];

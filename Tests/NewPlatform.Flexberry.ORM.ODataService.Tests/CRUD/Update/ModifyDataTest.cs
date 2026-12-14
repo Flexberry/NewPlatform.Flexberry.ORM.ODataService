@@ -23,12 +23,12 @@ namespace NewPlatform.Flexberry.ORM.ODataService.Tests.CRUD.Update
     /// </summary>
 #if NETFRAMEWORK
     public class ModifyDataTest : BaseODataServiceIntegratedTest
-#endif
-#if NETCOREAPP
+#else
     public class ModifyDataTest : BaseODataServiceIntegratedTest<TestStartup>
 #endif
     {
-#if NETCOREAPP
+#if NETFRAMEWORK
+#else
         /// <summary>
         /// Конструктор по-умолчанию.
         /// </summary>
@@ -55,7 +55,6 @@ namespace NewPlatform.Flexberry.ORM.ODataService.Tests.CRUD.Update
         {
             ActODataService(args =>
             {
-                ExternalLangDef.LanguageDef.DataService = args.DataService;
                 string[] берлогаPropertiesNames =
                 {
                     Information.ExtractPropertyPath<Берлога>(x => x.ПолеБС),
